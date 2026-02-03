@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include("partials/header") %>
+<main>
+
+  <h1>URL Shortener</h1>
+  
+  <form method="POST" action="/">
+    <input type="text" name="url" placeholder="Paste your long URL" required />
+    <button>Shorten</button>
+  </form>
+  
+  <h2 style="
+    display: flex;
+    justify-content: center;
+    padding-bottom: 17px;
+">All Links</h2>
+  <ol>
+    <% urls.forEach((item) => { %>
+      <li>
+        <a href="/<%= item.shortId %>" target="_blank">
+          http://localhost:3000/<%= item.shortId %>
+        </a>
+      </li>
+      <% }) %>
+    </ol>
+
+  </main>
+    <%- include("partials/footer") %>
+</body>
+</html>

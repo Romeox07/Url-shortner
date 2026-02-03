@@ -1,0 +1,17 @@
+Types of tag in EJS
+
+1. Variable tage :- for showing the output
+syn: <%= variable %>
+
+2. JS Eecution : <% code %>
+
+3. TO render HTML : for showing html with html tags 
+syn: <%- HTMl Tag (<h1> HELLO </h1>) %>
+
+4. To show EJS Tags as Text 
+syn: <%% code %%>
+
+5. Comments in EJS : <%# Comments %>
+
+6. Partials : to include another EJS files 
+syn: <%- include("header.ejs") %>

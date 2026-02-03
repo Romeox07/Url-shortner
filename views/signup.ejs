@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include("partials/header") %>
+  <main>
+
+    <form class="box" method="POST" action="/signup">
+      <h2 style="
+    display: flex;
+    justify-content: center;
+    padding-bottom: 17px;
+    ">Signup</h2>
+    <input type="text" name="username" placeholder="Name" required />
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="password" name="password" placeholder="Password" required />
+    <button>Create Account</button>
+    <p>Already have account? <a href="/login">Login</a></p>
+  </form>
+</main>
+  <%- include("partials/footer") %>
+</body>
+</html>

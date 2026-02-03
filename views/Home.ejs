@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include("partials/header") %>
+    <main>
+
+        <h1>Hey from view</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style = "border: grey 1pc solid;">serial no.</th>
+                    <th style = "border: grey 1pc solid;">URL</th>
+                    <th style = "border: grey 1pc solid;">shortId</th>
+                    <th style = "border: grey 1pc solid;">Clicks</th>
+                    <!-- <th>Created At</th> -->
+                </tr>
+            </thead>
+            <% locals.allUrls.map((id, index)=>{ %>
+                <tr style = "border: grey 1pc solid;">
+          <td style = "border: grey 1pc solid;"><%= index+1 %></td>
+          <td style = "border: grey 1pc solid;"><%= id.redirectUrl %></td>
+          <td style = "border: grey 1pc solid;"> <a href="http://localhost:3000/<%= id.shortId %>" target="blank"><%= id.shortId %></a></td> 
+          <td style = "border: grey 1pc solid;">  <%= id.visitHistory.length %></td>
+          <!-- <li><%= id.redirectUrl %></li> -->
+          <%   }) %>
+      </tr>
+        </table>
+        
+    </main>
+        <%- include("partials/footer") %>
+    </body> 
+    </html>
