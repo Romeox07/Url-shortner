@@ -1,7 +1,6 @@
-// const shortid = require("short-id");
+
 const urlModel = require("../models/shortens");
 const mongoose = require("mongoose")
-
 const shortId = require("shortid");
 
 async function handleGenerateNewShortUrl (req, res) {
@@ -44,6 +43,11 @@ async function handleGetAnalytics(req, res){
         totalClick: result.visitHistory.length,
         analytics : result.visitHistory,
     });
+}
+
+async function getAllUrls(req, res){
+    const allUrls = await urlModel.find({});
+    return res.render("Home", { allUrls });
 }
 
 module.exports = {handleGenerateNewShortUrl, handleRedirectUrl, handleGetAnalytics};
